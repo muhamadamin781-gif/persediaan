@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="id" class="h-full">
  <head>
   <meta charset="UTF-8">
@@ -20,15 +19,12 @@
   <style>body { box-sizing: border-box; }</style>
  </head>
  <body class="h-full">
-  <div id="app" class="h-full w-full overflow-auto" style="background-color: #0f172a; color: #e2e8f0;">
-   <!-- Toast -->
+  <div id="app" class="h-full w-full overflow-auto" style="background-color: #0f172a; color: #e2e8f0;"><!-- Toast -->
    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2"></div>
-   <div class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
-    <!-- Header -->
+   <div class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8"><!-- Header -->
     <div class="mb-8">
      <div class="flex items-center gap-3 mb-2">
-      <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: #22d3ee;">
-       <i data-lucide="package" style="width:22px;height:22px;color:#0f172a;"></i>
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: #22d3ee;"><i data-lucide="package" style="width:22px;height:22px;color:#0f172a;"></i>
       </div>
       <h1 id="app-title" class="text-2xl sm:text-3xl font-bold" style="color: #f1f5f9;">Persediaan Barang</h1>
      </div>
@@ -36,15 +32,17 @@
     </div><!-- Add Form -->
     <div class="rounded-xl p-5 mb-6" style="background-color: #1e293b; border: 1px solid #334155;">
      <h2 class="font-semibold mb-4 text-sm uppercase tracking-wider" style="color: #22d3ee;">Tambah Barang Baru</h2>
-     <form id="add-form" class="flex flex-col sm:flex-row gap-3">
-      <input id="inp-nama" type="text" placeholder="Nama Barang" required class="flex-1 px-4 py-2.5 rounded-lg text-sm outline-none focus:ring-2" style="background-color: #0f172a; border: 1px solid #334155; color: #e2e8f0; --tw-ring-color: #22d3ee;"> <input id="inp-satuan" type="text" placeholder="Satuan (pcs, kg, dll)" required class="w-full sm:w-36 px-4 py-2.5 rounded-lg text-sm outline-none focus:ring-2" style="background-color: #0f172a; border: 1px solid #334155; color: #e2e8f0; --tw-ring-color: #22d3ee;"> <input id="inp-stok" type="number" min="0" placeholder="Stok" required class="w-full sm:w-28 px-4 py-2.5 rounded-lg text-sm outline-none focus:ring-2" style="background-color: #0f172a; border: 1px solid #334155; color: #e2e8f0; --tw-ring-color: #22d3ee;"> <button type="submit" id="btn-add" class="px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all hover:brightness-110 active:scale-95" style="background-color: #22d3ee; color: #0f172a;"> <i data-lucide="plus" style="width:16px;height:16px;"></i> Tambah </button>
+     <form id="add-form" class="flex flex-col sm:flex-row gap-3"><input id="inp-nama" type="text" placeholder="Nama Barang" required class="flex-1 px-4 py-2.5 rounded-lg text-sm outline-none focus:ring-2" style="background-color: #0f172a; border: 1px solid #334155; color: #e2e8f0; --tw-ring-color: #22d3ee;"> <input id="inp-satuan" type="text" placeholder="Satuan (pcs, kg, dll)" required class="w-full sm:w-36 px-4 py-2.5 rounded-lg text-sm outline-none focus:ring-2" style="background-color: #0f172a; border: 1px solid #334155; color: #e2e8f0; --tw-ring-color: #22d3ee;"> <input id="inp-stok" type="number" min="0" placeholder="Stok" required class="w-full sm:w-28 px-4 py-2.5 rounded-lg text-sm outline-none focus:ring-2" style="background-color: #0f172a; border: 1px solid #334155; color: #e2e8f0; --tw-ring-color: #22d3ee;"> <button type="submit" id="btn-add" class="px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all hover:brightness-110 active:scale-95" style="background-color: #22d3ee; color: #0f172a;"> <i data-lucide="plus" style="width:16px;height:16px;"></i> Tambah </button>
      </form>
     </div><!-- Table --> <!-- Tabs Navigation -->
-    <div class="flex gap-2 mb-6 border-b" style="border-color: #334155;"><button id="tab-barang" class="px-4 py-3 font-semibold text-sm transition" style="color: #22d3ee; border-bottom: 2px solid #22d3ee;">Daftar Barang</button> <button id="tab-riwayat" class="px-4 py-3 font-semibold text-sm transition" style="color: #64748b; border-bottom: 2px solid transparent;">Riwayat Transaksi</button>
+    <div class="flex gap-2 mb-6 border-b" style="border-color: #334155;">
+     <button id="tab-barang" class="px-4 py-3 font-semibold text-sm transition" style="color: #22d3ee; border-bottom: 2px solid #22d3ee;">Daftar Barang</button> <button id="tab-riwayat" class="px-4 py-3 font-semibold text-sm transition" style="color: #64748b; border-bottom: 2px solid transparent;">Riwayat Transaksi</button>
     </div><!-- Barang Tab -->
-    <div id="tab-barang-content"><!-- Search Bar -->
+    <div id="tab-barang-content">
+     <!-- Search Bar -->
      <div class="mb-4 flex gap-2">
-      <div class="flex-1 relative"><i data-lucide="search" style="width:18px;height:18px;position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#64748b;"></i> <input id="search-input" type="text" placeholder="Cari nama barang..." class="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm outline-none focus:ring-2" style="background-color: #1e293b; border: 1px solid #334155; color: #e2e8f0; --tw-ring-color: #22d3ee;">
+      <div class="flex-1 relative">
+       <i data-lucide="search" style="width:18px;height:18px;position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#64748b;"></i> <input id="search-input" type="text" placeholder="Cari nama barang..." class="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm outline-none focus:ring-2" style="background-color: #1e293b; border: 1px solid #334155; color: #e2e8f0; --tw-ring-color: #22d3ee;">
       </div><button id="btn-export" class="px-4 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 transition hover:brightness-110" style="background-color: #22d3ee; color: #0f172a;"> <i data-lucide="download" style="width:16px;height:16px;"></i> Export </button>
      </div>
      <div class="rounded-xl overflow-hidden" style="background-color: #1e293b; border: 1px solid #334155;">
@@ -63,8 +61,7 @@
         <tbody id="table-body"></tbody>
        </table>
       </div><!-- Empty State -->
-      <div id="empty-state" class="py-16 text-center hidden">
-       <i data-lucide="inbox" style="width:48px;height:48px;color:#334155;margin:0 auto 12px;display:block;"></i>
+      <div id="empty-state" class="py-16 text-center hidden"><i data-lucide="inbox" style="width:48px;height:48px;color:#334155;margin:0 auto 12px;display:block;"></i>
        <p style="color: #64748b;" class="font-medium">Belum ada barang</p>
        <p style="color: #475569;" class="text-xs mt-1">Tambahkan barang pertama Anda di atas</p>
       </div>
@@ -87,8 +84,7 @@
         <tbody id="riwayat-body"></tbody>
        </table>
       </div>
-      <div id="riwayat-empty" class="py-16 text-center hidden">
-       <i data-lucide="history" style="width:48px;height:48px;color:#334155;margin:0 auto 12px;display:block;"></i>
+      <div id="riwayat-empty" class="py-16 text-center hidden"><i data-lucide="history" style="width:48px;height:48px;color:#334155;margin:0 auto 12px;display:block;"></i>
        <p style="color: #64748b;" class="font-medium">Belum ada riwayat</p>
        <p style="color: #475569;" class="text-xs mt-1">Ambil barang untuk mencatat transaksi</p>
       </div>
@@ -99,11 +95,9 @@
     <div class="rounded-xl p-6 w-full max-w-sm" style="background-color: #1e293b; border: 1px solid #334155;">
      <h3 class="font-bold text-lg mb-1" style="color: #f1f5f9;">Kelola Stok</h3>
      <p id="take-item-name" class="text-sm mb-4" style="color: #94a3b8;"></p><!-- Action Tabs -->
-     <div class="flex gap-2 mb-4 p-1 rounded-lg" style="background-color: #0f172a;">
-      <button id="action-ambil" class="flex-1 py-2 rounded-md font-semibold text-xs transition" style="background-color: #22d3ee; color: #0f172a;">Ambil</button> <button id="action-tambah" class="flex-1 py-2 rounded-md font-semibold text-xs transition" style="background-color: transparent; color: #64748b;">Tambah</button>
+     <div class="flex gap-2 mb-4 p-1 rounded-lg" style="background-color: #0f172a;"><button id="action-ambil" class="flex-1 py-2 rounded-md font-semibold text-xs transition" style="background-color: #22d3ee; color: #0f172a;">Ambil</button> <button id="action-tambah" class="flex-1 py-2 rounded-md font-semibold text-xs transition" style="background-color: transparent; color: #64748b;">Tambah</button>
      </div><label class="text-xs font-semibold mb-1 block" style="color: #94a3b8;" for="inp-take-qty">Jumlah</label> <input id="inp-take-qty" type="number" min="1" class="w-full px-4 py-2.5 rounded-lg text-sm outline-none focus:ring-2 mb-4" style="background-color: #0f172a; border: 1px solid #334155; color: #e2e8f0; --tw-ring-color: #22d3ee;">
-     <div class="flex gap-3">
-      <button id="btn-take-cancel" class="flex-1 py-2.5 rounded-lg font-semibold text-sm transition hover:brightness-110" style="background-color: #334155; color: #e2e8f0;">Batal</button> <button id="btn-take-confirm" class="flex-1 py-2.5 rounded-lg font-semibold text-sm transition hover:brightness-110" style="background-color: #22d3ee; color: #0f172a;">Ambil</button>
+     <div class="flex gap-3"><button id="btn-take-cancel" class="flex-1 py-2.5 rounded-lg font-semibold text-sm transition hover:brightness-110" style="background-color: #334155; color: #e2e8f0;">Batal</button> <button id="btn-take-confirm" class="flex-1 py-2.5 rounded-lg font-semibold text-sm transition hover:brightness-110" style="background-color: #22d3ee; color: #0f172a;">Ambil</button>
      </div>
      <p id="take-error" class="text-xs mt-2 hidden" style="color: #f87171;"></p>
     </div>
@@ -112,8 +106,7 @@
     <div class="rounded-xl p-6 w-full max-w-sm" style="background-color: #1e293b; border: 1px solid #334155;">
      <h3 class="font-bold text-lg mb-1" style="color: #f1f5f9;">Hapus Barang?</h3>
      <p id="delete-item-name" class="text-sm mb-4" style="color: #94a3b8;"></p>
-     <div class="flex gap-3">
-      <button id="btn-del-cancel" class="flex-1 py-2.5 rounded-lg font-semibold text-sm transition hover:brightness-110" style="background-color: #334155; color: #e2e8f0;">Batal</button> <button id="btn-del-confirm" class="flex-1 py-2.5 rounded-lg font-semibold text-sm transition hover:brightness-110" style="background-color: #f87171; color: #0f172a;">Hapus</button>
+     <div class="flex gap-3"><button id="btn-del-cancel" class="flex-1 py-2.5 rounded-lg font-semibold text-sm transition hover:brightness-110" style="background-color: #334155; color: #e2e8f0;">Batal</button> <button id="btn-del-confirm" class="flex-1 py-2.5 rounded-lg font-semibold text-sm transition hover:brightness-110" style="background-color: #f87171; color: #0f172a;">Hapus</button>
      </div>
     </div>
    </div>
@@ -532,5 +525,5 @@
   window.dataSdk.init(dataHandler);
   lucide.createIcons();
 </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e2d42a7c1dffdcc',t:'MTc3NDYwMjYxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e2d74c6f3650d78',t:'MTc3NDYwNDY2My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
